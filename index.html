@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Brandon Stringer Tattoo | Dallas, TX</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=Source+Sans+3:wght@300;400;600&display=swap" rel="stylesheet">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { font-family: 'Source Sans 3', sans-serif; background: #141414; color: #e5e5e5; }
+
+  .demo-banner {
+    background: #6a0dad;
+    color: #fff;
+    text-align: center;
+    padding: 10px 20px;
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 1px;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+  }
+  .demo-banner a { color: #e1bee7; text-decoration: underline; }
+
+  nav {
+    background: #0d0d0d;
+    padding: 22px 40px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid #222;
+  }
+  .nav-logo { font-family: 'Playfair Display', serif; font-size: 20px; color: #e5e5e5; letter-spacing: 1px; }
+  .nav-logo em { color: #9c27b0; font-style: normal; }
+  .nav-links { display: flex; gap: 32px; }
+  .nav-links a { color: #aaa; text-decoration: none; font-size: 13px; letter-spacing: 1.5px; text-transform: uppercase; transition: color 0.3s; }
+  .nav-links a:hover { color: #9c27b0; }
+
+  .hero {
+    background: linear-gradient(160deg, #0d0d0d 0%, #1a0a1f 60%, #0d0d0d 100%);
+    min-height: 88vh;
+    display: flex;
+    align-items: center;
+    padding: 60px 80px;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::after {
+    content: '';
+    position: absolute;
+    top: -100px; right: -100px;
+    width: 500px; height: 500px;
+    background: radial-gradient(circle, rgba(156,33,176,0.12) 0%, transparent 70%);
+    pointer-events: none;
+  }
+  .hero-content { position: relative; z-index: 1; max-width: 620px; }
+  .hero-eyebrow { color: #9c27b0; font-size: 12px; letter-spacing: 4px; text-transform: uppercase; margin-bottom: 20px; }
+  .hero h1 { font-family: 'Playfair Display', serif; font-size: 64px; color: #fff; line-height: 1.05; margin-bottom: 24px; }
+  .hero h1 span { color: #9c27b0; display: block; }
+  .hero p { font-size: 17px; color: #999; line-height: 1.9; margin-bottom: 36px; font-weight: 300; }
+  .btn { display: inline-block; padding: 13px 36px; font-size: 13px; font-weight: 600; letter-spacing: 1.5px; text-transform: uppercase; text-decoration: none; transition: all 0.3s; }
+  .btn-primary { background: #9c27b0; color: #fff; }
+  .btn-primary:hover { background: #7b1fa2; transform: translateY(-2px); }
+  .btn-ghost { border: 1px solid #444; color: #aaa; margin-left: 14px; }
+  .btn-ghost:hover { border-color: #9c27b0; color: #9c27b0; }
+
+  section { padding: 90px 40px; }
+
+  .services { background: #141414; }
+  .services h2 { font-family: 'Playfair Display', serif; font-size: 42px; color: #fff; text-align: center; margin-bottom: 12px; }
+  .purple-line { width: 50px; height: 2px; background: #9c27b0; margin: 14px auto 54px; }
+  .services-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1px; max-width: 1060px; margin: 0 auto; background: #1e1e1e; }
+  .service-card { background: #141414; padding: 40px 30px; transition: background 0.3s; }
+  .service-card:hover { background: #1a0d1f; }
+  .service-num { font-family: 'Playfair Display', serif; font-size: 52px; color: rgba(156,33,176,0.18); line-height: 1; margin-bottom: 14px; }
+  .service-card h3 { font-family: 'Playfair Display', serif; color: #e5e5e5; font-size: 20px; margin-bottom: 12px; }
+  .service-card p { color: #777; font-size: 14px; line-height: 1.8; }
+
+  .about { background: #0d0d0d; }
+  .about-inner { max-width: 1060px; margin: 0 auto; display: flex; gap: 80px; align-items: center; flex-wrap: wrap; }
+  .about-text { flex: 1; min-width: 280px; }
+  .about-text h2 { font-family: 'Playfair Display', serif; font-size: 42px; color: #fff; margin-bottom: 20px; }
+  .about-text p { color: #888; line-height: 1.9; font-size: 15px; margin-bottom: 16px; }
+  .about-side { flex: 0 0 300px; display: flex; flex-direction: column; gap: 1px; }
+  .side-block { background: #9c27b0; padding: 36px; text-align: center; }
+  .side-block .big { font-family: 'Playfair Display', serif; font-size: 56px; color: #fff; line-height: 1; }
+  .side-block p { color: rgba(255,255,255,0.8); font-size: 11px; letter-spacing: 2px; text-transform: uppercase; margin-top: 8px; }
+  .side-dark { background: #1a1a1a; padding: 36px; text-align: center; }
+  .side-dark p { color: #555; font-size: 12px; letter-spacing: 1.5px; text-transform: uppercase; line-height: 1.7; }
+
+  .contact { background: #141414; }
+  .contact h2 { font-family: 'Playfair Display', serif; font-size: 42px; color: #fff; text-align: center; margin-bottom: 12px; }
+  .contact-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1px; max-width: 900px; margin: 54px auto 0; background: #222; }
+  .contact-card { background: #141414; padding: 32px; text-align: center; }
+  .contact-card .icon { font-size: 26px; margin-bottom: 12px; }
+  .contact-card h4 { color: #9c27b0; font-size: 11px; letter-spacing: 2px; text-transform: uppercase; margin-bottom: 10px; font-weight: 600; }
+  .contact-card p { color: #bbb; font-size: 15px; line-height: 1.5; }
+  .contact-card a { color: #bbb; text-decoration: none; }
+  .contact-cta { text-align: center; margin-top: 54px; }
+  .contact-cta p { color: #666; margin-bottom: 22px; font-size: 15px; }
+
+  footer { background: #080808; border-top: 1px solid #1e1e1e; padding: 44px; text-align: center; }
+  footer .footer-logo { font-family: 'Playfair Display', serif; color: #9c27b0; font-size: 22px; margin-bottom: 10px; }
+  footer p { color: #444; font-size: 13px; }
+
+  @media (max-width: 768px) {
+    .hero { padding: 60px 24px; }
+    .hero h1 { font-size: 42px; }
+    nav { flex-direction: column; gap: 14px; }
+    .about-inner { flex-direction: column; }
+    .about-side { width: 100%; }
+    section { padding: 60px 20px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="demo-banner">
+  🎨 WEBSITE PREVIEW — Contact <a href="mailto:morgan@skystonedigital.com">morgan@skystonedigital.com</a> to claim this site
+</div>
+
+<nav>
+  <div class="nav-logo">Brandon Stringer <em>Tattoo</em></div>
+  <div class="nav-links">
+    <a href="#services">Work</a>
+    <a href="#about">Artist</a>
+    <a href="#contact">Book</a>
+  </div>
+</nav>
+
+<section class="hero">
+  <div class="hero-content">
+    <div class="hero-eyebrow">Custom Tattoo Artist · Dallas, TX</div>
+    <h1>Art That Lives<span>On Your Skin</span></h1>
+    <p>Brandon Stringer is a Dallas-based tattoo artist with a fine arts background and a reputation for bold, original work. From illustrative pieces to intricate realism — every tattoo is crafted with genuine artistic intention.</p>
+    <a href="#contact" class="btn btn-primary">Book a Session</a>
+    <a href="#about" class="btn btn-ghost">Meet Brandon</a>
+  </div>
+</section>
+
+<section class="services" id="services">
+  <h2>Specialties</h2>
+  <div class="purple-line"></div>
+  <div class="services-grid">
+    <div class="service-card">
+      <div class="service-num">I</div>
+      <h3>Illustrative & Fine Line</h3>
+      <p>Detailed linework, intricate illustrations, and delicate fine-line tattoos crafted with precision and artistic depth — each piece unique.</p>
+    </div>
+    <div class="service-card">
+      <div class="service-num">II</div>
+      <h3>Black & Gray Realism</h3>
+      <p>With a background in drawing and painting from the University of North Texas, Brandon brings true fine-art realism to his black and gray work.</p>
+    </div>
+    <div class="service-card">
+      <div class="service-num">III</div>
+      <h3>Color Tattoos</h3>
+      <p>Vibrant color work ranging from bold neo-traditional to subtle watercolor effects. Long-lasting saturation, expertly applied.</p>
+    </div>
+    <div class="service-card">
+      <div class="service-num">IV</div>
+      <h3>Custom Design</h3>
+      <p>Every client gets an original concept. Brandon works closely with you to develop artwork that's personal, meaningful, and built to last.</p>
+    </div>
+    <div class="service-card">
+      <div class="service-num">V</div>
+      <h3>Cover-Ups</h3>
+      <p>Old tattoos given new life. Brandon's artistic eye and technical skill make him a trusted choice for complex cover-up transformations.</p>
+    </div>
+    <div class="service-card">
+      <div class="service-num">VI</div>
+      <h3>Consultations</h3>
+      <p>Not sure where to start? Reach out to discuss your idea. Brandon will help you develop the right concept before booking your appointment.</p>
+    </div>
+  </div>
+</section>
+
+<section class="about" id="about">
+  <div class="about-inner">
+    <div class="about-text">
+      <h2>The Artist</h2>
+      <p>Brandon Stringer is a Dallas tattoo artist who brings a fine arts perspective to every piece. A graduate of the University of North Texas with a background in drawing and painting, Brandon approaches tattooing the way a classical artist approaches a canvas — with intention, skill, and a deep respect for the medium.</p>
+      <p>Based at 5440 E Grand Ave in Dallas, Brandon has earned a loyal following of clients who value originality and quality above all else. His work spans styles — illustrative, realism, traditional, color — but every piece shares the same hallmark: genuine artistry you won't find anywhere else.</p>
+      <p>To reserve your time, reach out directly. Brandon takes his time to understand your vision and deliver results that exceed expectations.</p>
+    </div>
+    <div class="about-side">
+      <div class="side-block">
+        <div class="big">UNT</div>
+        <p>Fine Arts Graduate<br>Drawing & Painting</p>
+      </div>
+      <div class="side-dark">
+        <p>5440 E Grand Ave<br>Dallas, TX</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="contact" id="contact">
+  <h2>Get in Touch</h2>
+  <div class="purple-line"></div>
+  <div class="contact-grid">
+    <div class="contact-card">
+      <div class="icon">📍</div>
+      <h4>Studio</h4>
+      <p>5440 E Grand Ave<br>Dallas, TX</p>
+    </div>
+    <div class="contact-card">
+      <div class="icon">✉️</div>
+      <h4>Email to Book</h4>
+      <p><a href="mailto:Brandonstringertattoo@yahoo.com">Brandonstringertattoo@yahoo.com</a></p>
+    </div>
+    <div class="contact-card">
+      <div class="icon">📱</div>
+      <h4>Social</h4>
+      <p>@brandonstringertattoo<br>Facebook</p>
+    </div>
+    <div class="contact-card">
+      <div class="icon">🗓️</div>
+      <h4>Booking</h4>
+      <p>By Appointment<br>Walk-Ins Welcome</p>
+    </div>
+  </div>
+  <div class="contact-cta">
+    <p>Email Brandon to discuss your design and reserve your slot.</p>
+    <a href="mailto:Brandonstringertattoo@yahoo.com" class="btn btn-primary">Email to Book</a>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-logo">Brandon Stringer Tattoo</div>
+  <p>5440 E Grand Ave · Dallas, TX · Brandonstringertattoo@yahoo.com</p>
+  <p style="margin-top:10px;">© 2025 Brandon Stringer Tattoo · All Rights Reserved</p>
+</footer>
+
+</body>
+</html>
